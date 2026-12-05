@@ -11,7 +11,7 @@ if (!isset($pageMap[$metod])) {
 
 foreach ($pageMap[$metod] as $pagina) {
     if ($pagina === $requiredPage) {
-        require_once __DIR__ . "/../../backend" . $pagina;
+        require_once __DIR__ . "/../../front/" . $pagina;
         break;
     }
 }
