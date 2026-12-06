@@ -40,7 +40,7 @@ if(!function_exists('createFile')){
             return $resource;
         }catch(Exception $e){
             return [
-                'error' => $e->getMessage();
+                'error' => $e->getMessage(),
                 'code' => 500
             ];
         }
