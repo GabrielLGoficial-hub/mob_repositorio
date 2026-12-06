@@ -1,6 +1,46 @@
 //eventos do react
 const {useState} = React;
 //variaveis dos campos do formulario
+function fetchFormData(form){
+    fetch("../../backend/registroService.php", {
+        method: "POST",
+        body: JSON.stringify({
+            nome: form.nome,
+            senha: form.senha,
+            confirmarSenha: form.confirmarSenha,
+            tipo: form.tipo
+        }),
+        headers: {
+            "Content-Type": "application/json"
+        }
+    })
+    .then(response => {
+        try{
+            if(!response.ok) {
+                throw new Error("Erro na requisição: " + response.status);
+            }
+            return response.json();
+        }catch(error){
+
+        }
+    })
+    .then(data => {
+        try{
+            if(data.sucess){
+                setMessage("Cadastro realizado com sucesso");
+                setHasError(false);
+            }else{
+                throw new Error("Erro no cadastro: " + data.message);
+            }
+        }catch(error){
+            console.error("Erro ao processar a resposta JSON:", error);
+        }
+    })
+    .catch(error => {
+        console.error("Erro na requisição:", error);
+    });
+}
+
 function BuildForm(){
 const [form, setForm] = useState({
     nome: "",
@@ -26,6 +66,7 @@ function handleSubmit(event){
         }
         setHasError(false);
         setMessage("Formulario sem divergencias");
+        fetchFormData(form);
 }
 return (
 <>
@@ -44,7 +85,7 @@ return (
         <option value="lider">Líder</option>
         <option value="organizacao">Organizacao</option>
     </select>
-    <button type="submit" className="button">Cadastrar</button>
+    <button type="submit" className="button" onClick={handleSubmit}>Cadastrar</button>
 </>
 );
 }
