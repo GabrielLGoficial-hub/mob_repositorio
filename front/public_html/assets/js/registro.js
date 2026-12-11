@@ -2,7 +2,7 @@
 const {useState} = React;
 //variaveis dos campos do formulario
 function fetchFormData(form){
-    fetch("../../backend/registroService.php", {
+    fetch("/controllers/registroController.php", {
         method: "POST",
         body: JSON.stringify({
             nome: form.nome,
@@ -21,23 +21,23 @@ function fetchFormData(form){
             }
             return response.json();
         }catch(error){
-
+            console.log(error.message);
         }
     })
     .then(data => {
         try{
             if(data.sucess){
-                setMessage("Cadastro realizado com sucesso");
+                setMessage(data.message);
                 setHasError(false);
             }else{
                 throw new Error("Erro no cadastro: " + data.message);
             }
         }catch(error){
-            console.error("Erro ao processar a resposta JSON:", error);
+            console.error("Erro ao processar a resposta JSON:", error.message);
         }
     })
     .catch(error => {
-        console.error("Erro na requisição:", error);
+        console.error("Erro na requisição:", error.message);
     });
 }
 
@@ -91,4 +91,4 @@ return (
 }
 
 const registroForm = ReactDOM.createRoot(document.getElementById("registro-form"));
-registroForm.render(<BuildForm />);
+registroForm.render(<BuildForm />);                     fefefefeefe 

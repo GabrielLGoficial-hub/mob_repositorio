@@ -3,7 +3,7 @@
 if (!function_exists('getSecret')) {
     function getSecret()
     {
-        $caminhoSecret = __DIR__ . "/../../.env";
+        $caminhoSecret = __DIR__ . "/../../../.env";
 
         if (!file_exists($caminhoSecret)) {
             return false;
@@ -41,6 +41,8 @@ if (!function_exists('conn')) {
     function conn()
     {
         try {
+            echo print_r(getSecret());
+            exit;
             return new PDO("mysql:host=" . getSecret()['host'] . ";dbname=" . getSecret()['banco'] . ";chaset=utf8;", getSecret()['user'], getSecret()['pass']);
         } catch (PDOException $e) {
             return ['erro' => $e->getMessage(), 'codigo' => $e->getCode()];
@@ -53,6 +55,10 @@ if (!function_exists('select')) {
     {
         try {
             $pdo = conn();
+            if (is_array($pdo)) {
+                return $pdo;
+            }
+
             $stmt = $pdo->prepare($sql);
             $stmt->execute($parametros);
 

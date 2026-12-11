@@ -1,10 +1,10 @@
 <?php
-require_once '/config/config.php';
-require_once '/helpers/helpers.php';
+require_once __DIR__ . '/../../../backend/config/config.php';
+require_once __DIR__ . '/../../../backend/helpers/helpers.php';
 
 try {
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        throwError("O servidor se comportou de maneira inesperado...");
+        die("Acesso negado!");
     }
 
     $data = json_decode(file_get_contents('php://input'), true);
@@ -34,7 +34,7 @@ try {
         exit;
     }
 
-    $safePass = password_hash($pass, 'sha512');
+    $safePass = password_hash($pass, PASSWORD_DEFAULT);
 
     $sql = "SELECT COUNT(1) as countUsers FROM adm_usuarios WHERE usuario_nome = ?";
     $userData = select($sql, [$name]);
@@ -50,12 +50,17 @@ try {
     $sql = "INSERT INTO adm_usuarios(usuarios_nome,usuarios_senha,flagTipoUsuario,dataCadastro) VALUES(?,?,?,?)";
     $rowsAffected = query($sql, [$name, $safePass, $ocupation, $registrationDataTime]);
 
-    if($rowsAffected === 0){
+    if ($rowsAffected === 0) {
         throwError("Não foi possivel criar nova linha de registro...");
     }
 
-    sendResponse("Usuario Criado com sucesso...");
-    exit;
+    sendResponse([
+        'success' => true,
+        'message' => "Usuario criado com sucesso."
+    ]);
 } catch (Exception $e) {
-    sendResponse($e->getMessage());
+    sendResponse([
+        'success' => false,
+        'message' => $e->getMessage()
+    ]);
 }

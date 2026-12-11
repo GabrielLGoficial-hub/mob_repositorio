@@ -1,6 +1,6 @@
 <?php
 if (!function_exists('sendResponse')) {
-    function sendResponse(string $message)
+    function sendResponse(array $message)
     {
         $formatedMessage = toUTF8($message);
         echo json_encode($formatedMessage, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_QUOT);
