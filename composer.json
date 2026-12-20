@@ -1,0 +1,9 @@
+{
+    "name": "gabriel/mob_repositorio",
+    "autoload": {
+        "psr-4": {
+            "mob\\": "src/"
+        }
+    },
+    "require": {}
+}
