@@ -9,7 +9,7 @@ abstract class TestAbstract
 
     public function assertValid(string $message): void
     {
-        $this->message = $message;
+        $this->message .= $message;
     }
 
     public function assertFalse(string $message): void

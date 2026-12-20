@@ -44,7 +44,7 @@ final class Router
 
     public function getUri(): string
     {
-        return $this->httpMethod;
+        return $this->uri;
     }
 
     public function setUri(string $uri): void
